@@ -1,0 +1,33 @@
+name: Windows Vox IDE
+
+on:
+  push:
+    branches:
+      - develop
+      - "feature/**"
+  pull_request:
+    branches:
+      - main
+      - develop
+  workflow_dispatch:
+
+jobs:
+  build-ide:
+    runs-on: windows-2022
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: "6.8.3"
+          arch: win64_msvc2022_64
+          modules: qtbase
+
+      - name: Configure
+        run: cmake --preset windows-msvc-ide-debug
+
+      - name: Build engine and IDE
+        run: cmake --build --preset ide-debug
