@@ -1,0 +1,7 @@
+add_library(VoxCore STATIC src/Log.cpp)
+add_library(Vox::Core ALIAS VoxCore)
+target_include_directories(VoxCore PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_compile_features(VoxCore PUBLIC cxx_std_20)
+if(MSVC)
+    target_compile_options(VoxCore PRIVATE /W4 /permissive-)
+endif()
