@@ -1,6 +1,10 @@
 {
   "version": 6,
-  "cmakeMinimumRequired": { "major": 3, "minor": 25, "patch": 0 },
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 25,
+    "patch": 0
+  },
   "configurePresets": [
     {
       "name": "windows-msvc-debug",
@@ -18,11 +22,34 @@
       "displayName": "Windows x64 - MSVC - Release",
       "inherits": "windows-msvc-debug",
       "binaryDir": "${sourceDir}/out/build/${presetName}",
-      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "windows-msvc-ide-debug",
+      "displayName": "Windows x64 - MSVC - Debug (Vox IDE)",
+      "inherits": "windows-msvc-debug",
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "VOX_BUILD_SANDBOX": "ON",
+        "VOX_BUILD_IDE": "ON"
+      }
     }
   ],
   "buildPresets": [
-    { "name": "debug", "configurePreset": "windows-msvc-debug" },
-    { "name": "release", "configurePreset": "windows-msvc-release" }
+    {
+      "name": "debug",
+      "configurePreset": "windows-msvc-debug"
+    },
+    {
+      "name": "release",
+      "configurePreset": "windows-msvc-release"
+    },
+    {
+      "name": "ide-debug",
+      "configurePreset": "windows-msvc-ide-debug"
+    }
   ]
 }
