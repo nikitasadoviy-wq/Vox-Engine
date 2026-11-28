@@ -1,0 +1,6 @@
+add_executable(VoxSandbox src/main.cpp)
+target_link_libraries(VoxSandbox PRIVATE Vox::Core Vox::Platform Vox::PlatformC)
+target_compile_features(VoxSandbox PRIVATE cxx_std_20)
+if(MSVC)
+    target_compile_options(VoxSandbox PRIVATE /W4 /permissive-)
+endif()
