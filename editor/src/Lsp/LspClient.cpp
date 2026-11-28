@@ -16,6 +16,8 @@ LspClient::LspClient(QObject* parent)
     : QObject(parent) {
     connect(&m_process, &QProcess::readyReadStandardOutput,
             this, &LspClient::HandleStandardOutput);
+    connect(&m_process, &QProcess::readyReadStandardError,
+            this, &LspClient::HandleStandardError);
     connect(&m_process, &QProcess::errorOccurred,
             this, &LspClient::HandleProcessError);
     connect(&m_process,
@@ -103,6 +105,13 @@ void LspClient::SendNotification(const QString& method, const QJsonObject& param
 void LspClient::HandleStandardOutput() {
     m_receiveBuffer.append(m_process.readAllStandardOutput());
     ParseIncomingMessages();
+}
+
+void LspClient::HandleStandardError() {
+    const QString output = QString::fromUtf8(m_process.readAllStandardError()).trimmed();
+    if (!output.isEmpty()) {
+        emit StandardErrorReceived(output);
+    }
 }
 
 void LspClient::HandleProcessError(QProcess::ProcessError error) {
