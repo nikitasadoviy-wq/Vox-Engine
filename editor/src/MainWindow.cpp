@@ -43,6 +43,9 @@ MainWindow::MainWindow(QWidget* parent)
         AppendOutput(QStringLiteral("Language server stopped (exit code %1).").arg(exitCode));
         statusBar()->showMessage(QStringLiteral("Language server stopped"), 4000);
     });
+    connect(m_lspClient.get(), &lsp::LspClient::StandardErrorReceived, this, [this](const QString& message) {
+        AppendOutput(QStringLiteral("[LSP stderr] %1").arg(message));
+    });
     connect(m_lspClient.get(), &lsp::LspClient::ErrorOccurred, this, [this](const QString& message) {
         AppendOutput(QStringLiteral("[LSP] %1").arg(message));
         statusBar()->showMessage(QStringLiteral("Language server error"), 5000);
