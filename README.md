@@ -42,4 +42,4 @@ Build instructions will be added with the first buildable Foundation milestone. 
 
 ## License
 
-Not yet selected. All rights reserved until a license is added.
+Vox Engine is licensed under the [Apache License 2.0](LICENSE).
