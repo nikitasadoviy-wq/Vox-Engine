@@ -16,6 +16,7 @@
 #include <QMessageBox>
 #include <QPlainTextEdit>
 #include <QProcess>
+#include <QSettings>
 #include <QStandardPaths>
 #include <QStatusBar>
 #include <QTabWidget>
@@ -29,11 +30,16 @@ namespace vox::ide {
 MainWindow::MainWindow(QWidget* parent)
     : QMainWindow(parent),
       m_lspClient(std::make_unique<lsp::LspClient>()) {
+    setObjectName(QStringLiteral("VoxIDEMainWindow"));
     setWindowTitle(QStringLiteral("Vox IDE"));
     resize(1440, 900);
 
     BuildWorkspace();
     BuildMenus();
+
+    QSettings settings;
+    restoreGeometry(settings.value(QStringLiteral("window/geometry")).toByteArray());
+    restoreState(settings.value(QStringLiteral("window/state")).toByteArray());
 
     connect(m_lspClient.get(), &lsp::LspClient::ServerStarted, this, [this] {
         AppendOutput(QStringLiteral("Language server process started."));
@@ -61,6 +67,10 @@ MainWindow::MainWindow(QWidget* parent)
 }
 
 MainWindow::~MainWindow() {
+    QSettings settings;
+    settings.setValue(QStringLiteral("window/geometry"), saveGeometry());
+    settings.setValue(QStringLiteral("window/state"), saveState());
+
     if (m_lspClient) {
         m_lspClient->Stop();
     }
