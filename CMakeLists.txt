@@ -24,6 +24,7 @@ option(VOX_BUILD_SANDBOX "Build the Vox Engine sandbox application" ON)
 
 add_subdirectory(engine/core)
 add_subdirectory(engine/platform)
+add_subdirectory(engine/graphics)
 
 if(VOX_BUILD_SANDBOX)
     add_subdirectory(sandbox)
