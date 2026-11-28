@@ -1,6 +1,6 @@
 find_package(Qt6 6.6 REQUIRED COMPONENTS Core Gui Widgets)
 
-add_executable(VoxIDE WIN32
+qt_add_executable(VoxIDE WIN32
     src/main.cpp
     src/MainWindow.cpp
     src/Lsp/LspClient.cpp
