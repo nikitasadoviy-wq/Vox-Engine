@@ -29,11 +29,13 @@ public:
 signals:
     void ServerStarted();
     void ServerStopped(int exitCode);
+    void StandardErrorReceived(const QString& message);
     void MessageReceived(const QJsonObject& message);
     void ErrorOccurred(const QString& message);
 
 private:
     void HandleStandardOutput();
+    void HandleStandardError();
     void HandleProcessError(QProcess::ProcessError error);
     void SendMessage(const QJsonObject& message);
     void ParseIncomingMessages();
