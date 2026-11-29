@@ -19,6 +19,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Set up MSVC environment
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
       - name: Install Qt
         uses: jurplel/install-qt-action@v4
         with:
@@ -26,7 +31,7 @@ jobs:
           arch: win64_msvc2022_64
 
       - name: Configure
-        run: cmake --preset windows-msvc-ide-debug
+        run: cmake --preset windows-msvc-ide-debug -DCMAKE_C_COMPILER=cl -DCMAKE_CXX_COMPILER=cl
 
       - name: Build engine and IDE
         run: cmake --build --preset ide-debug
