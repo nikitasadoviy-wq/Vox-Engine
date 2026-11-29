@@ -109,8 +109,8 @@ def download_source(destination: Path) -> Path:
 
 
 def build(source_dir: Path, cmake: str, vsdevcmd: Path) -> None:
-    # Put the commands in a .cmd file. This avoids cmd.exe /c quote parsing
-    # problems when the Visual Studio installation path contains spaces.
+    # Execute the batch file directly. Avoid a nested "call \"path\"" command
+    # string, which cmd.exe can misparse when paths contain spaces.
     batch_file = source_dir / "_vox_build_env.cmd"
     batch_contents = (
         "@echo off\r\n"
@@ -126,7 +126,7 @@ def build(source_dir: Path, cmake: str, vsdevcmd: Path) -> None:
     print("\nConfiguring and building Vox Engine + Sandbox...")
     try:
         subprocess.run(
-            ["cmd.exe", "/d", "/c", f'call "{batch_file}"'],
+            ["cmd.exe", "/d", "/c", str(batch_file)],
             cwd=source_dir,
             check=True,
         )
