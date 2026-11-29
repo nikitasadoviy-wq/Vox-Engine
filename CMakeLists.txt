@@ -25,6 +25,7 @@ option(VOX_BUILD_IDE "Build the Vox IDE desktop application (requires Qt 6)" OFF
 
 add_subdirectory(engine/core)
 add_subdirectory(engine/platform)
+add_subdirectory(engine/graphics)
 
 if(VOX_BUILD_SANDBOX)
     add_subdirectory(sandbox)
