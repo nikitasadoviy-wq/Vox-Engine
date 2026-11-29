@@ -6,7 +6,6 @@ from __future__ import annotations
 import os
 import shutil
 import subprocess
-import tempfile
 import urllib.request
 import zipfile
 from pathlib import Path, PurePosixPath
@@ -84,10 +83,9 @@ def download_source(destination: Path) -> Path:
 
     source_dir = destination / "Vox-Engine"
     if source_dir.exists():
-        stop(
-            f"{source_dir} already exists. Move or rename that folder, "
-            "then run this builder again so it does not overwrite your files."
-        )
+        archive_path.unlink(missing_ok=True)
+        print(f"Using existing source checkout: {source_dir}")
+        return source_dir
 
     print("Extracting source...")
     try:
@@ -126,7 +124,7 @@ def build(source_dir: Path, cmake: str, vsdevcmd: Path) -> None:
     print("\nConfiguring and building Vox Engine + Sandbox...")
     try:
         subprocess.run(
-            ["cmd.exe", "/d", "/c", str(batch_file)],
+            ["cmd.exe", "/d", "/c", f'"{batch_file}"'],
             cwd=source_dir,
             check=True,
         )
@@ -142,9 +140,12 @@ def main() -> None:
     print("Branch:", BRANCH)
     print("Qt / Vox IDE is not required for this engine-only build.\n")
 
+    print("[1/3] Checking build tools...")
     cmake, _ninja, vsdevcmd = require_tools()
     output_dir = Path(__file__).resolve().parent
+    print("[2/3] Preparing source...")
     source_dir = download_source(output_dir)
+    print("[3/3] Building engine...")
     build(source_dir, cmake, vsdevcmd)
 
     build_dir = source_dir / "out" / "build" / "windows-msvc-debug"
