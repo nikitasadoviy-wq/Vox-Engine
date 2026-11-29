@@ -21,10 +21,15 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 option(VOX_BUILD_SANDBOX "Build the Vox Engine sandbox application" ON)
+option(VOX_BUILD_IDE "Build the Vox IDE desktop application (requires Qt 6)" OFF)
 
 add_subdirectory(engine/core)
 add_subdirectory(engine/platform)
 
 if(VOX_BUILD_SANDBOX)
     add_subdirectory(sandbox)
+endif()
+
+if(VOX_BUILD_IDE)
+    add_subdirectory(editor)
 endif()
