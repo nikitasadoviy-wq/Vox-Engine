@@ -8,7 +8,7 @@ qt_add_executable(VoxIDE WIN32
     include/vox/ide/Lsp/LspClient.hpp
 )
 
-add_library(Vox::IDE ALIAS VoxIDE)
+add_executable(Vox::IDE ALIAS VoxIDE)
 
 set_target_properties(VoxIDE PROPERTIES
     AUTOMOC ON
