@@ -6,7 +6,6 @@ from __future__ import annotations
 import os
 import shutil
 import subprocess
-import sys
 import tempfile
 import urllib.request
 import zipfile
@@ -110,18 +109,29 @@ def download_source(destination: Path) -> Path:
 
 
 def build(source_dir: Path, cmake: str, vsdevcmd: Path) -> None:
-    # Ninja needs the MSVC environment initialized before CMake configuration.
-    commands = [
-        f'call "{vsdevcmd}" -arch=x64 -host_arch=x64',
-        f'"{cmake}" --preset windows-msvc-debug -DCMAKE_C_COMPILER=cl -DCMAKE_CXX_COMPILER=cl',
-        f'"{cmake}" --build --preset debug --parallel',
-    ]
-    print("\nConfiguring and building Vox Engine + Sandbox...")
-    subprocess.run(
-        ["cmd.exe", "/d", "/s", "/c", " && ".join(commands)],
-        cwd=source_dir,
-        check=True,
+    # Put the commands in a .cmd file. This avoids cmd.exe /c quote parsing
+    # problems when the Visual Studio installation path contains spaces.
+    batch_file = source_dir / "_vox_build_env.cmd"
+    batch_contents = (
+        "@echo off\r\n"
+        f'call "{vsdevcmd}" -arch=x64 -host_arch=x64\r\n'
+        "if errorlevel 1 exit /b %errorlevel%\r\n"
+        f'"{cmake}" --preset windows-msvc-debug -DCMAKE_C_COMPILER=cl -DCMAKE_CXX_COMPILER=cl\r\n'
+        "if errorlevel 1 exit /b %errorlevel%\r\n"
+        f'"{cmake}" --build --preset debug --parallel\r\n'
+        "exit /b %errorlevel%\r\n"
     )
+    batch_file.write_text(batch_contents, encoding="utf-8")
+
+    print("\nConfiguring and building Vox Engine + Sandbox...")
+    try:
+        subprocess.run(
+            ["cmd.exe", "/d", "/c", f'call "{batch_file}"'],
+            cwd=source_dir,
+            check=True,
+        )
+    finally:
+        batch_file.unlink(missing_ok=True)
 
 
 def main() -> None:
